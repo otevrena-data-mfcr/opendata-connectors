@@ -44,7 +44,7 @@ export async function createServer(entitiesCallback: () => Promise<Entity[]>, us
         await updateEntities();
       }
       catch (err) {
-        console.log("Error: " + err.message);
+        console.log("Error: " + (err instanceof Error ? err.message : err));
       }
     }
 

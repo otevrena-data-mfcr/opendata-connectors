@@ -3,7 +3,7 @@ import { lookup } from "mime-types";
 
 import { DatovaSluzba, DistribuceSluzba, DistribuceSoubor } from "otevrene-formalni-normy-dts";
 import { BASE_URL, ENDPOINT } from "../constants";
-import { fixUrl, getFormat, httpsAgent } from "../functions";
+import { fixUrl, getFormat } from "../functions";
 import { KatalogResourceShow } from "../schema/katalog";
 
 type CommonFileOrService = {
@@ -22,7 +22,6 @@ export async function getResource(id: string) {
   const sr = await axios
     .get<KatalogResourceShow>(`${ENDPOINT}/resource_show?id=${id}`, {
       responseType: "json",
-      httpsAgent,
       timeout: 10000,
     })
     .then((res) => res.data.result);
