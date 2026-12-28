@@ -91,7 +91,9 @@ function getFileDistribution(sr: KatalogResourceShow["result"], data: CommonFile
     formát,
     typ_média,
     soubor_ke_stažení,
-    přístupové_url: fixUrl(sr.accessURL),
+    // OFN: for a file, the access URL equals the download URL. DKAN's own accessURL
+    // of uploaded files (/file/{id}/download?token=…) returns 403 to the public.
+    přístupové_url: soubor_ke_stažení || fixUrl(sr.accessURL),
     schéma: sr.conformsTo,
   };
 
