@@ -2,13 +2,12 @@ import axios from "axios";
 import { DatovaSada, OVM, Theme } from "otevrene-formalni-normy-dts";
 
 import { BASE_URL, ENDPOINT } from "../constants";
-import { httpsAgent } from "../functions";
 import { KatalogPackageShow } from "../schema/katalog";
 import { getResource } from "./resource";
 
 export async function getDataset(id: string) {
 
-  const sd = await axios.get<KatalogPackageShow>(`${ENDPOINT}/package_show?id=${id}`, { responseType: "json", httpsAgent, timeout: 10000 }).then(res => res.data.result);
+  const sd = await axios.get<KatalogPackageShow>(`${ENDPOINT}/package_show?id=${id}`, { responseType: "json", timeout: 10000 }).then(res => res.data.result);
 
   const dataset: DatovaSada = {
     "@context": "https://ofn.gov.cz/rozhraní-katalogů-otevřených-dat/2021-01-11/kontexty/rozhraní-katalogů-otevřených-dat.jsonld",

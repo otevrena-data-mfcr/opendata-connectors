@@ -1,9 +1,4 @@
-import https from "https";
 import { EuTypes } from "./schema/eu-types";
-
-export const httpsAgent = new https.Agent({
-  rejectUnauthorized: false,
-});
 
 export function fixUrl(url: string): string;
 export function fixUrl(url: undefined): undefined;

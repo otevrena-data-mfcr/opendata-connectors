@@ -9,7 +9,7 @@ export class App {
   async start() {
 
     const server = fastify({
-      maxParamLength: 1800,
+      routerOptions: { maxParamLength: 1800 },
     });
 
     server.get("/", async (req, res) => {
@@ -24,7 +24,7 @@ export class App {
       return getDataset(req.params.id);
     })
 
-    await server.listen(PORT, "0.0.0.0");
+    await server.listen({ port: PORT, host: "0.0.0.0" });
     console.log(`Listening on port ${PORT}`);
   }
 }

@@ -1,7 +1,6 @@
 import axios from "axios";
 import { Katalog, OVM } from "otevrene-formalni-normy-dts";
 import { BASE_URL, CATALOG_HOMEPAGE, ENDPOINT } from "../constants";
-import { httpsAgent } from "../functions";
 import { KatalogPackageList } from "../schema/katalog";
 
 export async function getCatalog() {
@@ -19,7 +18,7 @@ export async function getCatalog() {
     datová_sada: []
   };
 
-  catalog.datová_sada = await axios.get<KatalogPackageList>(`${ENDPOINT}/package_list`, { responseType: "json", httpsAgent, timeout: 10000 })
+  catalog.datová_sada = await axios.get<KatalogPackageList>(`${ENDPOINT}/package_list`, { responseType: "json", timeout: 10000 })
     .then(res => res.data.result.map(datasetId => BASE_URL + "/" + datasetId));
 
   return catalog;
